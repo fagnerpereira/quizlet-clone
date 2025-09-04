@@ -1,130 +1,74 @@
 import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
 import './styles/App.css';
 
-// Component imports (to be created)
-// import Header from './components/Header';
-// import Footer from './components/Footer';
-// import Router from './components/Router';
+// Components
+import Header from './components/Header';
+import Footer from './components/Footer';
+
+// Pages
+import HomePage from './pages/HomePage';
+import LibraryPage from './pages/LibraryPage';
+import CreateSetPage from './pages/CreateSetPage';
+import EditSetPage from './pages/EditSetPage';
+import StudySetPage from './pages/StudySetPage';
+import FlashcardsPage from './pages/study/FlashcardsPage';
+import LearnPage from './pages/study/LearnPage';
+import WritePage from './pages/study/WritePage';
+import TestPage from './pages/study/TestPage';
+import MatchPage from './pages/study/MatchPage';
+import SpellPage from './pages/study/SpellPage';
+import SearchPage from './pages/SearchPage';
 
 function App() {
   return (
-    <div className="app">
-      {/* Header Navigation */}
-      <header className="app-header">
-        <div className="header-content">
-          <div className="logo">
-            <h1>Quizlet Clone</h1>
-          </div>
-          <nav className="nav-links">
-            <a href="/" className="nav-link">Home</a>
-            <a href="/create" className="nav-link">Create</a>
-            <a href="/library" className="nav-link">Library</a>
-            <a href="/login" className="nav-link login-btn">Log in</a>
-            <a href="/signup" className="nav-link signup-btn">Sign up</a>
-          </nav>
-        </div>
-      </header>
+    <Router>
+      <div className="app">
+        <Header />
+        
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/library" element={<LibraryPage />} />
+            <Route path="/search" element={<SearchPage />} />
+            <Route path="/create" element={<CreateSetPage />} />
+            <Route path="/sets/:id" element={<StudySetPage />} />
+            <Route path="/sets/:id/edit" element={<EditSetPage />} />
+            <Route path="/sets/:id/flashcards" element={<FlashcardsPage />} />
+            <Route path="/sets/:id/learn" element={<LearnPage />} />
+            <Route path="/sets/:id/write" element={<WritePage />} />
+            <Route path="/sets/:id/test" element={<TestPage />} />
+            <Route path="/sets/:id/match" element={<MatchPage />} />
+            <Route path="/sets/:id/spell" element={<SpellPage />} />
+          </Routes>
+        </main>
 
-      {/* Main Content */}
-      <main className="main-content">
-        <div className="hero-section">
-          <div className="hero-content">
-            <h2>The easiest way to study and learn</h2>
-            <p>Create flashcards, take quizzes, and study with games. Join millions of learners worldwide.</p>
-            <div className="cta-buttons">
-              <button className="btn btn-primary">Get started</button>
-              <button className="btn btn-secondary">Learn more</button>
-            </div>
-          </div>
-          <div className="hero-image">
-            <div className="flashcard-preview">
-              <div className="flashcard">
-                <div className="flashcard-front">
-                  <h3>What is React?</h3>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Features Section */}
-        <section className="features-section">
-          <div className="container">
-            <h3>Study with confidence</h3>
-            <div className="features-grid">
-              <div className="feature-card">
-                <div className="feature-icon">📚</div>
-                <h4>Flashcards</h4>
-                <p>Create and study with digital flashcards</p>
-              </div>
-              <div className="feature-card">
-                <div className="feature-icon">🎯</div>
-                <h4>Learn Mode</h4>
-                <p>Adaptive learning with spaced repetition</p>
-              </div>
-              <div className="feature-card">
-                <div className="feature-icon">✍️</div>
-                <h4>Write Mode</h4>
-                <p>Practice writing and spelling terms</p>
-              </div>
-              <div className="feature-card">
-                <div className="feature-icon">🎮</div>
-                <h4>Games</h4>
-                <p>Make learning fun with interactive games</p>
-              </div>
-              <div className="feature-card">
-                <div className="feature-icon">📊</div>
-                <h4>Progress</h4>
-                <p>Track your learning progress and stats</p>
-              </div>
-              <div className="feature-card">
-                <div className="feature-icon">👥</div>
-                <h4>Share</h4>
-                <p>Study together with friends and classmates</p>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* Footer */}
-      <footer className="app-footer">
-        <div className="footer-content">
-          <div className="footer-section">
-            <h4>Quizlet Clone</h4>
-            <p>Making learning accessible to everyone</p>
-          </div>
-          <div className="footer-section">
-            <h4>Features</h4>
-            <ul>
-              <li><a href="/flashcards">Flashcards</a></li>
-              <li><a href="/learn">Learn Mode</a></li>
-              <li><a href="/games">Games</a></li>
-              <li><a href="/progress">Progress</a></li>
-            </ul>
-          </div>
-          <div className="footer-section">
-            <h4>Support</h4>
-            <ul>
-              <li><a href="/help">Help Center</a></li>
-              <li><a href="/contact">Contact</a></li>
-              <li><a href="/feedback">Feedback</a></li>
-            </ul>
-          </div>
-          <div className="footer-section">
-            <h4>Company</h4>
-            <ul>
-              <li><a href="/about">About</a></li>
-              <li><a href="/privacy">Privacy</a></li>
-              <li><a href="/terms">Terms</a></li>
-            </ul>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <p>&copy; 2024 Quizlet Clone. Made with ❤️ for learners everywhere.</p>
-        </div>
-      </footer>
-    </div>
+        <Footer />
+        
+        {/* Toast notifications */}
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            duration: 4000,
+            style: {
+              background: '#363636',
+              color: '#fff',
+            },
+            success: {
+              style: {
+                background: '#10b981',
+              },
+            },
+            error: {
+              style: {
+                background: '#ef4444',
+              },
+            },
+          }}
+        />
+      </div>
+    </Router>
   );
 }
 

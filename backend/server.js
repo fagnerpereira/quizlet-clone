@@ -30,11 +30,8 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// API Routes (to be implemented)
-// app.use('/api/auth', require('./routes/auth'));
-// app.use('/api/users', require('./routes/users'));
-// app.use('/api/sets', require('./routes/studySets'));
-// app.use('/api/progress', require('./routes/progress'));
+// API Routes
+app.use('/api/sets', require('./routes/studySets'));
 
 // Basic routes placeholder
 app.get('/api', (req, res) => {
